@@ -8,7 +8,7 @@ Built at the Seattle Claude Community x Tavily Build Day on Dec 12, 2026,
 for the **City Hall Decoded** track: helping residents deal with local
 government.
 
-**[Live demo site](https://haplesshippo.github.io/tavily-build-day-demo/)** · **[Watch the 100-second demo video](https://drive.google.com/file/d/1wBoq1Y4HszC_g5dOvcwLJaEJlQDwfQd-/view?usp=drivesdk)** (HyperFrames composition
+**[Sample cards site](https://haplesshippo.github.io/tavily-build-day-demo/)** · **[Watch the 100-second demo video](https://drive.google.com/file/d/1wBoq1Y4HszC_g5dOvcwLJaEJlQDwfQd-/view?usp=drivesdk)** (HyperFrames composition
 in `video/`, rendered MP4 also committed at `video/demo.mp4`).
 
 ## How it works
