@@ -1,0 +1,29 @@
+{
+  "_kind": "nearby",
+  "_query": "10 Mercer Seattle new development construction proposed",
+  "answer": null,
+  "follow_up_questions": null,
+  "images": [],
+  "query": "10 Mercer Seattle new development construction proposed",
+  "response_time": 1.59,
+  "results": [
+    {
+      "content": "# Top 5 Multifamily Projects in Seattle\n## These developments account for more than a fifth of the metro\u2019s active construction pipeline.\nSeattle\u2019s multifamily construction pipeline remained sizable as of September, with 16,309 units underway across the metro, according to Yardi Matrix. The market also had more than 102,000 apartments in the planning and prospective stages. During the first nine months of 2026, developers completed 4,665 units, equal to 1.4 percent of existing stock, slightly below the 1.5 percent national average. [...] New multifamily construction starts, however, continued to ease. Developers broke ground on 21 properties totaling 5,116 units through September, down 8 percent from the same period last year. Development was concentrated in a handful of submarkets, led by Belltown (2,500 units), Redmond (2,319 units) and Marysville/Monroe (976 units). Woodinville/Totem Lake (887 units) and North Seattle (855 units) rounded out the top five. [...] \n## 1. Seattle House\nThe largest multifamily development underway in Seattle is the 1,131-unit Seattle House, a two-tower development at 2340 Sixth Ave. in the Belltown submarket. A joint venture between Concord Pacific and HB Management is developing the community, which is expected to come online by the end of the year, with first residents already moving in. The project represents almost half of the under construction stock in Belltown.",
+      "id": "b7aa2a-00",
+      "published_date": "Fri, 27 Nov 2026 13:24:46 GMT",
+      "raw_content": null,
+      "score": 0.14414886,
+      "title": "Top 5 Multifamily Projects in Seattle - Multi-Housing News",
+      "url": "https://www.multihousingnews.com/top-5-multifamily-projects-in-seattle"
+    },
+    {
+      "content": "Work to develop this project began in 2019, and the design is informed by the Luther Burbank Park Master Plan, which envisions the park's waterfront as a hub for small motorized and hand-powered watercraft activities. The project also considers accessibility and aesthetic improvements for a comprehensive site plan that, once executed, will expand access to Lake Washington for a variety of park visitors. [...] Construction of the next phase of improvements is anticipated to begin in fall 2026 and includes:\n- Adding ADA pathway connections from the South Shoreline Trail and renovating the existing hidden path from the plaza to the playground with an ADA switchback trail and concrete stairs.\n- Enhancing shoreline ecological functions with habitat gravel and lakebed cleanup. [...] \n- Installing a new raw water intake system to enable the City to activate its water rights and draw water from Lake Washington to support park irrigation.\n- Installing plaza improvements and amenities, including new surfacing, picnic tables/benches, signage, and the Mercer Island Medallions public art project.",
+      "id": "ccff23-01",
+      "published_date": "Thu, 03 Dec 2026 00:00:00 GMT",
+      "raw_content": null,
+      "score": 0.07935289,
+      "title": "Luther Burbank Park Dock and Waterfront Improvements | Let's Talk Mercer Island",
+      "url": "https://letstalk.mercergov.org/lbdock?tool=brainstormer"
+    }
+  ]
+}

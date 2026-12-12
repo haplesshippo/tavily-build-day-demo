@@ -117,11 +117,16 @@ def plan_queries(pr: dict) -> list[dict]:
     street = short_address(lead["address"]) if lead else address
     queries: list[dict] = []
     if lead and lead.get("permitnum"):
+        # Advanced depth is load-bearing here, verified live Dec 12:
+        # basic search on "3042272-LU" returned no relevant result,
+        # advanced found the Ecology SEPA documents for the project.
+        # 2 credits, worth it for the headline query.
         queries.append({
-            "kind": "notice", "query": lead["permitnum"],
+            "kind": "notice", "query": f'"{lead["permitnum"]}"',
             "kwargs": {"include_domains": NOTICE_DOMAINS,
                        "max_results": MAX_NOTICE_RESULTS,
-                       "include_raw_content": True},
+                       "include_raw_content": True,
+                       "search_depth": "advanced"},
         })
     word = "appeal" if lead and lead.get("decisiondate") else "comment"
     queries.append({
@@ -137,6 +142,18 @@ def plan_queries(pr: dict) -> list[dict]:
         "kwargs": {"include_domains": HOWTO_DOMAINS,
                    "max_results": MAX_HOWTO_RESULTS},
     })
+    if lead and lead.get("decisiondate"):
+        # The appeal-window rule source: lets the card state the window
+        # (e.g. 14 days after decision publication) with a citation,
+        # even when no notice states a calendar deadline.
+        queries.append({
+            "kind": "howto",
+            "query": "Seattle SDCI appeal land use decision 14 days "
+                     "Hearing Examiner",
+            "kwargs": {"include_domains": HOWTO_DOMAINS,
+                       "max_results": MAX_HOWTO_RESULTS,
+                       "include_raw_content": True},
+        })
     queries.append({
         "kind": "nearby",
         "query": f"{street} Seattle new development construction proposed",
@@ -154,7 +171,9 @@ def run_query(q: dict, client=None, live: bool = False) -> tuple[dict, bool]:
         if hit is not None:
             return hit, False
     client = client or _client()
-    raw = client.search(query=q["query"], search_depth="basic", **q["kwargs"])
+    kwargs = dict(q["kwargs"])
+    depth = kwargs.pop("search_depth", "basic")
+    raw = client.search(query=q["query"], search_depth=depth, **kwargs)
     raw = dict(raw)
     raw["_query"] = q["query"]
     raw["_kind"] = q["kind"]
@@ -169,12 +188,31 @@ def run_query(q: dict, client=None, live: bool = False) -> tuple[dict, bool]:
     return raw, True
 
 
-def to_sources(raw: dict, kind: str, query: str) -> list[dict]:
+def _relevant(result: dict, tokens: list[str]) -> bool:
+    """Notice results must actually mention this project.
+
+    Verified live Dec 12: Tavily happily returns other projects'
+    notices for a permit-number query. A notice source that mentions
+    neither the permit number nor the street address is noise, and
+    feeding it to Claude risks a deadline from the wrong project.
+    """
+    if not tokens:
+        return True
+    text = " ".join(str(result.get(f) or "") for f in
+                    ("title", "content", "raw_content", "url")).lower()
+    return any(token.lower() in text for token in tokens)
+
+
+def to_sources(raw: dict, kind: str, query: str,
+               tokens: list[str] | None = None) -> list[dict]:
     """Tavily response -> list[Source]. Defensive about missing fields."""
     out = []
     for result in raw.get("results") or []:
         url = result.get("url")
         if not url:
+            continue
+        if kind in ("notice", "nearby") and not _relevant(result,
+                                                          tokens or []):
             continue
         snippet = scrub(result.get("content") or "")[:600]
         content = None
@@ -194,6 +232,13 @@ def hunt(pr: dict, client=None, live: bool = False) -> dict:
     """PermitResult -> SearchResult. Parallel, cached, never raises on
     one failed query (that query just contributes nothing)."""
     queries = plan_queries(pr)
+    lead = lead_permit(pr)
+    tokens = []
+    if lead:
+        if lead.get("permitnum"):
+            tokens.append(lead["permitnum"])
+        tokens.append(short_address(lead.get("address") or ""))
+    tokens = [t for t in tokens if t]
 
     def one(q):
         try:
@@ -209,10 +254,15 @@ def hunt(pr: dict, client=None, live: bool = False) -> dict:
     calls = 0
     errors = []
     for q, raw, called, err in results:
-        calls += int(called)
+        if called:
+            calls += 2 if q["kwargs"].get("search_depth") == "advanced" else 1
         if err:
             errors.append({"query": q["query"], "error": err})
-        for src in to_sources(raw, q["kind"], q["query"]):
+        # Nearby news must mention the street; notice sources may
+        # mention the permit number instead.
+        src_tokens = tokens if q["kind"] == "notice" else tokens[-1:]
+        for src in to_sources(raw, q["kind"], q["query"],
+                              tokens=src_tokens):
             if src["url"] in seen:
                 continue
             seen.add(src["url"])
@@ -230,12 +280,12 @@ def hunt(pr: dict, client=None, live: bool = False) -> dict:
 # ---------------------------------------------------------------- spike
 
 SPIKE = [
-    {"kind": "spike", "query": "3042272-LU",
+    {"kind": "spike", "query": '"3042272-LU"',
      "kwargs": {"include_domains": NOTICE_DOMAINS, "max_results": 5,
-                "include_raw_content": True}},
-    {"kind": "spike", "query": "3043085-LU",
+                "include_raw_content": True, "search_depth": "advanced"}},
+    {"kind": "spike", "query": '"3043085-LU"',
      "kwargs": {"include_domains": NOTICE_DOMAINS, "max_results": 5,
-                "include_raw_content": True}},
+                "include_raw_content": True, "search_depth": "advanced"}},
     {"kind": "spike", "query": '"901 Elliott" land use notice appeal',
      "kwargs": {"max_results": 5, "include_raw_content": True}},
     {"kind": "spike", "query": '"10 Mercer" land use notice comment',

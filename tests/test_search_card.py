@@ -33,7 +33,7 @@ FAKE_TAVILY = {
                            "content": "FIXTURE. File an appeal with the "
                                       "Hearing Examiner."}]},
     "nearby": {"results": [{"url": NEWS_URL, "title": "FIXTURE news",
-                            "content": "FIXTURE. Lab project nearby.",
+                            "content": "FIXTURE. Lab project near 901 Elliott.",
                             "published_date": "Thu, 03 Dec 2026"}]},
 }
 
@@ -44,7 +44,7 @@ class FakeTavily:
 
     def search(self, query, **kwargs):
         self.calls.append((query, kwargs))
-        if query == "3042272-LU":
+        if query == '"3042272-LU"':
             return FAKE_TAVILY["3042272-LU"]
         if "how to comment" in query:
             return FAKE_TAVILY["howto"]
@@ -62,16 +62,17 @@ def tmp_cache(monkeypatch):
 
 def test_plan_queries_keys_on_landuse_permit():
     qs = search.plan_queries(PR)
-    assert qs[0]["query"] == "3042272-LU"
+    assert qs[0]["query"] == '"3042272-LU"'
+    assert qs[0]["kwargs"]["search_depth"] == "advanced"
     assert "apps.ecology.wa.gov" in qs[0]["kwargs"]["include_domains"]
-    assert [q["kind"] for q in qs] == ["notice", "notice", "howto", "nearby"]
+    assert [q["kind"] for q in qs] == ["notice", "notice", "howto", "howto", "nearby"]
     assert qs[-1]["kwargs"]["max_results"] <= 3
 
 
 def test_hunt_parallel_cached_and_scrubbed():
     fake = FakeTavily()
     sr = search.hunt(PR, client=fake)
-    assert sr["credits_used"] == 4
+    assert sr["credits_used"] == 6  # advanced permit query = 2
     kinds = {s["url"]: s["kind"] for s in sr["sources"]}
     assert kinds == {NOTICE_URL: "notice", HOWTO_URL: "howto",
                      NEWS_URL: "nearby"}
@@ -79,7 +80,7 @@ def test_hunt_parallel_cached_and_scrubbed():
     assert "12/07/2026" in notice["content"]
     assert "jane@example.com" not in json.dumps(sr)
     assert "555-0100" not in json.dumps(sr)
-    assert notice["query"] == "3042272-LU"
+    assert notice["query"] == '"3042272-LU"'
     # Second run is served from disk: no new Tavily calls.
     sr2 = search.hunt(PR, client=FakeTavily())
     assert sr2["credits_used"] == 0
@@ -89,11 +90,11 @@ def test_hunt_parallel_cached_and_scrubbed():
 def test_hunt_survives_a_failing_query():
     class Broken(FakeTavily):
         def search(self, query, **kwargs):
-            if query == "3042272-LU":
+            if query == '"3042272-LU"':
                 raise RuntimeError("boom")
             return super().search(query, **kwargs)
     sr = search.hunt(PR, client=Broken())
-    assert sr["errors"][0]["query"] == "3042272-LU"
+    assert sr["errors"][0]["query"] == '"3042272-LU"'
     assert any(s["kind"] == "howto" for s in sr["sources"])
 
 
