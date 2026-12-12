@@ -158,12 +158,21 @@ def main() -> None:
 
     if not address.strip():
         return
-    with st.spinner("Reading the city record..."):
-        try:
-            pr, card, sr = get_card(address.strip(), live)
-        except Exception as exc:
-            st.error(f"Lookup failed: {exc}")
-            return
+    # Session memo: Streamlit reruns the whole script on every widget
+    # interaction, and a live lookup must not re-spend budget or
+    # re-call Tavily/Claude on each rerun.
+    memo_key = (address.strip().lower(), live)
+    if st.session_state.get("card_memo_key") == memo_key:
+        pr, card, sr = st.session_state.card_memo
+    else:
+        with st.spinner("Reading the city record..."):
+            try:
+                pr, card, sr = get_card(address.strip(), live)
+            except Exception as exc:
+                st.error(f"Lookup failed: {exc}")
+                return
+        st.session_state.card_memo_key = memo_key
+        st.session_state.card_memo = (pr, card, sr)
 
     st.header(card["headline"])
     st.write(card["what_is_being_built"])
