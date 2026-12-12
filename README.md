@@ -45,3 +45,13 @@ full Socrata, Tavily, and Claude path for any Seattle address.
   works with venue wifi dead.
 - `cache/` — captured Socrata, Tavily, and Claude responses for the
   demo addresses.
+
+## Verified live
+
+Dec 12, 2026: Tavily spike and Claude card generation were run live for
+both demo addresses and the responses committed under `cache/`. Basic
+Tavily search missed the land-use permit number; advanced exact search
+found the state SEPA documents, so the permit-number query uses advanced
+depth. Neither demo address had a comment or appeal calendar date in a
+cited source, so both cards show the honest empty-deadline state rather
+than an estimated date. Offline tests: `python -m pytest -q tests`.

@@ -1,0 +1,79 @@
+{
+  "_model": "claude-opus-5-5",
+  "_usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 6464,
+    "output_tokens": 1724,
+    "output_tokens_details": {
+      "thinking_tokens": 382
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "_validator": {
+    "dropped": []
+  },
+  "deadlines": [],
+  "headline": "8-story lab building with 347 parking spaces approved for 901 Elliott Ave W",
+  "nearby": [
+    {
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3038367-LU",
+      "text": "1121 Elliott Ave W: grading of 883 cubic yards for a stormwater system (issued)."
+    },
+    {
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=7143087-CN",
+      "text": "955 Alaskan Way W: tenant improvements at the Terminal 86 Grain Facility (corrections required)."
+    },
+    {
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=7129660-CN",
+      "text": "666 W Olympic Pl: exterior repair, including replacement of cladding, windows and doors (issued)."
+    }
+  ],
+  "next_actions": [
+    "Open the city record for 3042272-LU to read the published decision and any appeal information.",
+    "Read the Hearing Examiner's public guide to see how land use decisions can be appealed.",
+    "Contact SDCI with project number 3042272-LU to confirm whether any appeal period is still open.",
+    "Check the record for 6955792-CN to see whether the gym conversion request is still active."
+  ],
+  "sources": [
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3042272-LU",
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=6955792-CN",
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=6901154-CN",
+    "https://apps.ecology.wa.gov/separ/Main/SEPA/Document/DocumentOpenHandler.ashx?DocumentId=197543",
+    "https://www.seattle.gov/documents/departments/hearingexaminer/updatedher/public-guide-revised-2018_031425%20-%20done%202026.pdf",
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3038367-LU",
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=7143087-CN",
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=7129660-CN"
+  ],
+  "stage": "The city published its land use decision on 2026-11-23. No building permit has been issued yet.",
+  "timeline": [
+    {
+      "date": "2022-07-22",
+      "event": "Roof replacement permit issued for the existing commercial building (now completed).",
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=6901154-CN"
+    },
+    {
+      "date": "2023-04-21",
+      "event": "Application filed to change the use to indoor sports and recreation (gym). Status: corrections required.",
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=6955792-CN"
+    },
+    {
+      "date": "2025-04-25",
+      "event": "Land use application filed for the 8-story lab building.",
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3042272-LU"
+    },
+    {
+      "date": "2026-11-23",
+      "event": "City land use decision published for the lab building.",
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3042272-LU"
+    }
+  ],
+  "what_is_being_built": "An 8-story research and development lab building with parking for 347 vehicles. The existing buildings would be torn down. The city record lists the application date as 2025-04-25, but a state SEPA notice says 2025-04-15. A separate 2023 request to convert the site to an indoor gym is still open with corrections required.",
+  "what_it_means_for_neighbors": "Expect demolition of the existing buildings and a long construction period for a large building, estimated at $250 million. A 347-space garage could add traffic on Elliott Ave W. The site is in an industrial zone (II U/125), so no housing is planned."
+}
