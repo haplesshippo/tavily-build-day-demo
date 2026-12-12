@@ -19,11 +19,29 @@ government.
   are only shown when a cited source states them, and they are validated
   in code against that source. No source, no deadline.
 
-## Setup
+## Setup and run
 
 ```bash
+pip install -r requirements.txt
 cp .env.example .env   # then add your Claude and Tavily API keys
+streamlit run src/app.py
 ```
 
-Demo code lands here during Build Day. Submissions are due 1:00 PM PT,
-Dec 12, 2026.
+The two demo addresses, **901 Elliott Ave W** (decision published
+Nov 23, 2026, appeal window story) and **10 Mercer St** (fresh
+134-unit application, Dec 2, 2026), render from the committed
+`cache/` with no network. Toggle "Live lookup" in the app to run the
+full Socrata, Tavily, and Claude path for any Seattle address.
+
+## Layout
+
+- `src/permits.py` — Socrata building + land-use lookup, normalization,
+  dedupe, ranking, radius search for nearby active permits.
+- `src/search.py` — Tavily notice/deadline hunt.
+- `src/card.py` — Claude card builder plus the code-side deadline
+  validator (dates are parsed and normalized before matching, so
+  `11/23/2026` in a source validates `2026-11-23` on the card).
+- `src/app.py`, `src/cache.py` — Streamlit UI, cache-first so the demo
+  works with venue wifi dead.
+- `cache/` — captured Socrata, Tavily, and Claude responses for the
+  demo addresses.
