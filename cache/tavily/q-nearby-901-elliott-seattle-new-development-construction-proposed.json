@@ -1,0 +1,29 @@
+{
+  "_kind": "nearby",
+  "_query": "901 Elliott Seattle new development construction proposed",
+  "answer": null,
+  "follow_up_questions": null,
+  "images": [],
+  "query": "901 Elliott Seattle new development construction proposed",
+  "response_time": 3.36,
+  "results": [
+    {
+      "content": "# Active Certificates of Authorization (Licensed Firms) Updated 12/6/2026 9:00:55 PM\n|COA|Corporation Name|Address|City|State|Zip|Date|Expiration|\n|---|---|---|---|---|---|---|---|\n|3505|B SQUARED ENGINEERING, LLC|5505 Ventnor Ave|VENTNOR CITY|NJ|8406|05/09/2012|9/30/2027|\n|2736|B&T Engineering, Inc.|1717 S. Boulder, Su. 300|Tulsa|OK|74119|01/01/2009|9/30/2027|\n|901|BAI GROUP, LLC|366 Walker Drive, Suite 300|State College|PA|16801|07/09/1996|9/30/2027|\n|2062|BAKER INGRAM & ASSOCIATES, INC.|1050 South State Street|Dover|DE|19901|01/12/2000|9/30/2027| [...] \n|5500|Element30,Inc.|1464 American Eagle Dr|Slinger|WI|53086|06/12/2024|9/30/2027|\n|5428|ELEN Consulting, Inc.|5473 Kearny Villa Rd, Suite 200|San Diego|CA|92123|01/10/2024|9/30/2027|\n|4322|Elevated Structural Consultants, LLC|154 Tiger Lane|Summerville|SC|29483|04/11/2018|9/30/2027|\n|5312|Elliott Bay Design Group LLC|101 Yesler Way|Seattle|WA|98104|06/14/2023|9/30/2027| [...] \n|3710|Tesla Energy Operations, Inc|901 Page Avenue|Fremont|CA|94538|09/11/2013|9/30/2027|\n|4070|Tetra Tech QI Inc.|1950, blvd. Wilfrid-Hamel, suite 150|Quebec|QC|G1N 3Z2|01/31/2017|9/30/2027|\n|3|TETRA TECH, INC.|3475 E. FOOTHILL BLVD.|PASADENA|CA|91107|11/03/1972|9/30/2027|\n|2833|TG ADVISERS LLC|3333 Warrenville Road, Suite 750|Lisle|IL|60532|09/12/2007|9/30/2027|",
+      "id": "8ebc56-00",
+      "published_date": "Sat, 05 Dec 2026 03:00:00 GMT",
+      "raw_content": null,
+      "score": 0.04385456,
+      "title": "Active Certificates of Authorization (Licensed Firms) Updated 12/6/2026 9:00:55 PM",
+      "url": "https://services.dape.org/verify/caroster.pdf?tim=1792782856"
+    },
+    {
+      "content": "CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR Page 299 of 2151 10/30/2026 L&I Contractor License Data - General 13823 1ST AVE S APT 203 BURIEN WA 7045 101st Ave SW OLYMPIA WA 901 6TH AVE SW TUMWATER WA 12908 NE 71ST AVE VANCOUVER WA 15640 NE FOURTH PLAIN BLVD STE 106 VANCOUVER WA 15640 NE FOURTH PLAIN BLVD VANCOUVER WA 11449 GARDNER CT SE OLYMPIA WA 3309 HOLLYWOOD AVE 1A BELLINGHAM WA 24502 NE 50TH ST VANCOUVER WA 720 E SMITH RD [...] CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR Page 1640 of 2151 10/30/2026 L&I Contractor License Data - General 9700 Martin Luther King JR Way S Seattle WA 9700 [...] CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR CC CONSTRUCTION CONTRACTOR PC PLUMBING CONTRACTOR Page 1928 of 2151 10/30/2026 L&I Contractor License Data - General PO BOX 66267 BURIEN WA 3411 N ARDEN RD OTIS ORCHARDS WA 9160 SE 74TH AVE PORTLAND OR 9160 SE 74TH AVENUE PORTLAND OR 511 N ELLA RD SPOKANE VALLEY WA 901 135th Ave SE Snohomish WA 15842 SW Upper Boones Ferry Rd LAKE OSWEGO OR 15842 Upper Boones Ferry Rd LAKE OSWEGO OR 13407 SE 19TH ST VANCOUVER WA PO",
+      "id": "9ee232-01",
+      "published_date": "Thu, 03 Dec 2026 00:00:00 GMT",
+      "raw_content": null,
+      "score": 0.015424552,
+      "title": "L&I Contractor License Data - General",
+      "url": "https://data.wa.gov/api/views/m8qx-ubtq/rows.pdf"
+    }
+  ]
+}
