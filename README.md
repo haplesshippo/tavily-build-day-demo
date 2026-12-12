@@ -8,6 +8,9 @@ Built at the Seattle Claude Community x Tavily Build Day on Dec 12, 2026,
 for the **City Hall Decoded** track: helping residents deal with local
 government.
 
+**[Watch the 100-second demo video](https://drive.google.com/file/d/1wBoq1Y4HszC_g5dOvcwLJaEJlQDwfQd-/view?usp=drivesdk)** (HyperFrames composition
+in `video/`, rendered MP4 also committed at `video/demo.mp4`).
+
 ## How it works
 
 - **Seattle Open Data (Socrata)** is the ground truth for permit records:
