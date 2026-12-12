@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src import cache, permits  # noqa: E402
+from src import budget, cache, permits  # noqa: E402
 
 DEMO_ADDRESSES = ["901 Elliott Ave W", "10 Mercer St"]
 
@@ -114,6 +114,11 @@ def get_card(address: str, live: bool) -> tuple[dict, dict, dict | None]:
         if card_hit is not None:
             return pr, card_hit, search_hit
     if live or cache.load("card", address) is None:
+        if not budget.take():
+            # Public cap reached: saved results or permit-only card.
+            hit = cache.load("card", address)
+            return (pr, hit or fallback_card(pr),
+                    cache.load("tavily", address))
         try:
             from src import card as card_mod
             from src import search as search_mod
@@ -148,6 +153,8 @@ def main() -> None:
     address = st.text_input("Seattle address",
                             value=st.session_state.address)
     live = st.toggle("Live lookup (off = cached demo data)", value=False)
+    st.caption(f"Fresh lookups left on this server: {budget.remaining()} "
+               "(saved addresses are always free)")
 
     if not address.strip():
         return
@@ -222,7 +229,7 @@ def main() -> None:
                              value="traffic, parking, construction impacts")
     sample = cache.load("comment", address.strip())
     if st.button("Draft my comment"):
-        if live:
+        if live and budget.take():
             try:
                 from src import comment as comment_mod
                 text = comment_mod.draft(pr, card, stance, concerns)
@@ -232,6 +239,9 @@ def main() -> None:
         elif sample:
             st.text_area("Your draft (cached sample)", sample["draft"],
                          height=420)
+        elif live:
+            st.info("The live lookup limit for this server is used up. "
+                    "Saved addresses still work.")
         else:
             st.info("Turn on Live lookup to generate a draft for this "
                     "address.")
