@@ -30,6 +30,7 @@ h2{font-family:Georgia,serif;font-size:84px;line-height:1.08;font-weight:600}
 .source{font-size:28px;color:#9db8a8}
 .huge{font-family:Georgia,serif;font-size:150px;line-height:1.02;font-weight:600}
 .huge em{color:var(--accent);font-style:normal}
+.live{font-size:64px;font-weight:800;color:var(--accent);letter-spacing:.01em}
 </style>
 </head>
 <body>
@@ -47,8 +48,8 @@ h2{font-family:Georgia,serif;font-size:84px;line-height:1.08;font-weight:600}
 <h2>Type an address. Get a cited card.</h2>
 <div class="row">
 <div class="box"><div class="tag">Seattle Open Data</div><div class="big">Ground truth</div><p>Building and land-use permit records.</p></div>
-<div class="box"><div class="tag">Tavily</div><div class="big">Notice hunt</div><p>Public notices, SEPA records, how-to-comment pages.</p></div>
-<div class="box"><div class="tag">Claude</div><div class="big">Plain English</div><p>A readable timeline, a source on every claim.</p></div>
+<div class="box"><div class="tag">Tavily</div><div class="big">Notice hunt</div><p>Public notices, SEPA records, and Extract pulls the city's exact comment and appeal rules.</p></div>
+<div class="box"><div class="tag">Claude</div><div class="big">Plain English</div><p>A readable timeline, a source on every claim, and a draft comment letter.</p></div>
 </div>
 </section>
 
@@ -67,7 +68,7 @@ h2{font-family:Georgia,serif;font-size:84px;line-height:1.08;font-weight:600}
 <div class="addr">10 Mercer St · 3043085-LU</div>
 <h3>Fresh application. Apartments, or a hotel?</h3>
 <p>Filed Dec 2, 2026: a 134-unit apartment building with retail, per the land-use record. A separate construction permit calls it an 8-story hotel. The card says so plainly instead of picking one.</p>
-<div class="chips"><span class="chip">Reviews in process</span><span class="chip warn">Apartment vs. hotel conflict</span><span class="chip">No notice indexed yet</span></div>
+<div class="chips"><span class="chip">Reviews in process</span><span class="chip warn">Apartment vs. hotel conflict</span><span class="chip">No notice indexed yet</span><span class="chip ok">Draft my comment by Claude</span></div>
 </div>
 <p class="source">Sources: Seattle Open Data · SDCI comment guidance via Tavily</p>
 </section>
@@ -75,12 +76,13 @@ h2{font-family:Georgia,serif;font-size:84px;line-height:1.08;font-weight:600}
 <section class="scene clip" data-start="78" data-duration="12" data-track-index="0">
 <div class="kicker">Deadlines</div>
 <div class="huge">No source,<br /><em>no deadline.</em></div>
-<p class="sub">A date appears only if a cited source states it. Code checks every date against its source and drops the rest.</p>
+<p class="sub">A date appears only if a cited source states it. Code checks every date against its source and drops the rest. Tavily Extract still shows the city's rules: 14-day comment period, appeals by 5 p.m., $120 fee.</p>
 </section>
 
 <section class="scene clip" data-start="90" data-duration="10" data-track-index="0">
 <div class="kicker">What's being built on my block?</div>
 <h2>The city publishes it.<br />Tavily finds the notices.<br />Claude makes it readable.</h2>
+<div class="live">whats-being-built.streamlit.app</div>
 <p class="sub">github.com/haplesshippo/tavily-build-day-demo</p>
 </section>
 </div>
