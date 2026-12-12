@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root{--ground:#10231c;--panel:#f4efe3;--ink:#f4efe3;--dark:#14231d;--accent:#e8b44a;--accent2:#7fc8a9}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--ground)}
+#root{position:relative;width:100%;height:100%;font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0;width:100%;height:100%;padding:90px 130px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.kicker{font-size:30px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:Georgia,serif;font-size:118px;line-height:1.04;font-weight:600}
+h2{font-family:Georgia,serif;font-size:84px;line-height:1.08;font-weight:600}
+.sub{font-size:42px;line-height:1.35;color:#d8e2d5;max-width:1450px}
+.row{display:flex;gap:36px}
+.box{flex:1;background:rgba(244,239,227,.07);border:2px solid rgba(244,239,227,.25);border-radius:28px;padding:44px}
+.box .tag{font-size:26px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent2);font-weight:700;margin-bottom:20px}
+.box .big{font-family:Georgia,serif;font-size:54px;line-height:1.15}
+.box p{font-size:34px;line-height:1.4;color:#d8e2d5;margin-top:18px}
+.card{background:var(--panel);color:var(--dark);border-radius:32px;padding:56px 64px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.card .addr{font-size:28px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:#8a6d1f}
+.card h3{font-family:Georgia,serif;font-size:64px;line-height:1.12;margin:22px 0;font-weight:600}
+.card p{font-size:38px;line-height:1.42;color:#33463c}
+.chips{display:flex;gap:20px;margin-top:36px;flex-wrap:wrap}
+.chip{font-size:30px;font-weight:700;padding:16px 28px;border-radius:999px;background:#e4dcc4;color:#4c3f14}
+.chip.warn{background:#f3d9c8;color:#7a3b14}
+.chip.ok{background:#cfe6d8;color:#17452f}
+.source{font-size:28px;color:#9db8a8}
+.huge{font-family:Georgia,serif;font-size:150px;line-height:1.02;font-weight:600}
+.huge em{color:var(--accent);font-style:normal}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="100" data-width="1920" data-height="1080">
+<audio id="narration" class="clip" data-start="0" data-duration="98" data-track-index="9" src="assets/narration.mp3"></audio>
+
+<section class="scene clip" data-start="0" data-duration="14" data-track-index="0">
+<div class="kicker">City Hall Decoded</div>
+<h1>Seattle publishes<br />every permit.</h1>
+<p class="sub">The problem is reading them in time, before the comment window quietly closes.</p>
+</section>
+
+<section class="scene clip" data-start="14" data-duration="20" data-track-index="0">
+<div class="kicker">What's being built on my block?</div>
+<h2>Type an address. Get a cited card.</h2>
+<div class="row">
+<div class="box"><div class="tag">Seattle Open Data</div><div class="big">Ground truth</div><p>Building and land-use permit records.</p></div>
+<div class="box"><div class="tag">Tavily</div><div class="big">Notice hunt</div><p>Public notices, SEPA records, how-to-comment pages.</p></div>
+<div class="box"><div class="tag">Claude</div><div class="big">Plain English</div><p>A readable timeline, a source on every claim.</p></div>
+</div>
+</section>
+
+<section class="scene clip" data-start="34" data-duration="24" data-track-index="0">
+<div class="card">
+<div class="addr">901 Elliott Ave W · 3042272-LU</div>
+<h3>8-story lab building, parking for 347 vehicles</h3>
+<p>City land-use decision published Nov 23, 2026. Tavily advanced search found the state SEPA documents for this exact permit. Claude flagged that city and state records disagree on the application date.</p>
+<div class="chips"><span class="chip">Decision published</span><span class="chip ok">SEPA docs found by Tavily</span><span class="chip warn">Records disagree on a date</span></div>
+</div>
+<p class="source">Sources: Seattle Open Data · apps.ecology.wa.gov · seattle.gov</p>
+</section>
+
+<section class="scene clip" data-start="58" data-duration="20" data-track-index="0">
+<div class="card">
+<div class="addr">10 Mercer St · 3043085-LU</div>
+<h3>Fresh application. Apartments, or a hotel?</h3>
+<p>Filed Dec 2, 2026: a 134-unit apartment building with retail, per the land-use record. A separate construction permit calls it an 8-story hotel. The card says so plainly instead of picking one.</p>
+<div class="chips"><span class="chip">Reviews in process</span><span class="chip warn">Apartment vs. hotel conflict</span><span class="chip">No notice indexed yet</span></div>
+</div>
+<p class="source">Sources: Seattle Open Data · SDCI comment guidance via Tavily</p>
+</section>
+
+<section class="scene clip" data-start="78" data-duration="12" data-track-index="0">
+<div class="kicker">Deadlines</div>
+<div class="huge">No source,<br /><em>no deadline.</em></div>
+<p class="sub">A date appears only if a cited source states it. Code checks every date against its source and drops the rest.</p>
+</section>
+
+<section class="scene clip" data-start="90" data-duration="10" data-track-index="0">
+<div class="kicker">What's being built on my block?</div>
+<h2>The city publishes it.<br />Tavily finds the notices.<br />Claude makes it readable.</h2>
+<p class="sub">github.com/haplesshippo/tavily-build-day-demo</p>
+</section>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+document.querySelectorAll(".scene").forEach((scene) => {
+  const start = parseFloat(scene.dataset.start);
+  tl.fromTo(scene, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, start);
+  tl.to(scene, { opacity: 0, duration: 0.5, ease: "power2.in" }, start + parseFloat(scene.dataset.duration) - 0.5);
+});
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
