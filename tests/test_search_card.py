@@ -207,3 +207,8 @@ def test_hunt_raises_when_every_query_fails():
             raise ConnectionError("no wifi")
     with pytest.raises(RuntimeError):
         search.hunt(PR, client=Dead())
+
+
+def test_short_address_keeps_directional():
+    assert search.short_address("1300 NE 45TH ST") == "1300 NE 45th"
+    assert search.short_address("901 ELLIOTT AVE W") == "901 Elliott"

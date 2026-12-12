@@ -171,6 +171,28 @@ def main() -> None:
         st.info("No comment or appeal deadline found in a cited source "
                 "for this project. We only show deadlines a source "
                 "actually states.")
+        # City rules, pulled by Tavily Extract from SDCI's own pages,
+        # so the empty box still tells a neighbor how windows work.
+        rules = []
+        for source in (sr or {}).get("sources") or []:
+            if "Extract" not in (source.get("query") or ""):
+                continue
+            for line in (source.get("content") or "").splitlines():
+                low = line.lower()
+                if any(k in low for k in
+                       ("14-day comment", "publish the comment period",
+                        "5:00 p.m. on the appeal deadline",
+                        "$120 filing fee")):
+                    rules.append((line.strip()[:300], source["url"]))
+        if rules:
+            st.markdown("**How the city's windows work** "
+                        "(Tavily Extract, SDCI pages):")
+            seen_rules = set()
+            for line, url in rules:
+                if line in seen_rules:
+                    continue
+                seen_rules.add(line)
+                st.markdown(f"- {line} ([city page]({url}))")
 
     if card["timeline"]:
         st.subheader("Timeline")
@@ -191,8 +213,31 @@ def main() -> None:
         for item in card["nearby"]:
             st.markdown(f"- {item['text']} ([source]({item['source']}))")
 
+    st.subheader("Draft my comment")
+    st.caption("Claude drafts from the card above. You review, edit, "
+               "and send it yourself.")
+    stance = st.selectbox("Your stance",
+                          ["concerned", "supportive", "asking questions"])
+    concerns = st.text_input("Your concerns",
+                             value="traffic, parking, construction impacts")
+    sample = cache.load("comment", address.strip())
+    if st.button("Draft my comment"):
+        if live:
+            try:
+                from src import comment as comment_mod
+                text = comment_mod.draft(pr, card, stance, concerns)
+                st.text_area("Your draft", text, height=420)
+            except Exception as exc:
+                st.error(f"Draft failed: {exc}")
+        elif sample:
+            st.text_area("Your draft (cached sample)", sample["draft"],
+                         height=420)
+        else:
+            st.info("Turn on Live lookup to generate a draft for this "
+                    "address.")
+
     if sr and sr.get("sources"):
-        st.subheader("What Tavily searched")
+        st.subheader("What Tavily found")
         seen = set()
         for source in sr["sources"]:
             if source.get("query") and source["query"] not in seen:

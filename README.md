@@ -8,7 +8,7 @@ Built at the Seattle Claude Community x Tavily Build Day on Dec 12, 2026,
 for the **City Hall Decoded** track: helping residents deal with local
 government.
 
-**[Watch the 100-second demo video](https://drive.google.com/file/d/1wBoq1Y4HszC_g5dOvcwLJaEJlQDwfQd-/view?usp=drivesdk)** (HyperFrames composition
+**[Live demo site](https://haplesshippo.github.io/tavily-build-day-demo/)** · **[Watch the 100-second demo video](https://drive.google.com/file/d/1wBoq1Y4HszC_g5dOvcwLJaEJlQDwfQd-/view?usp=drivesdk)** (HyperFrames composition
 in `video/`, rendered MP4 also committed at `video/demo.mp4`).
 
 ## How it works
@@ -45,7 +45,12 @@ full Socrata, Tavily, and Claude path for any Seattle address.
   validator (dates are parsed and normalized before matching, so
   `11/23/2026` in a source validates `2026-11-23` on the card).
 - `src/app.py`, `src/cache.py` — Streamlit UI, cache-first so the demo
-  works with venue wifi dead.
+  works with venue wifi dead. The empty-deadlines box quotes the city's
+  exact comment/appeal rules, pulled by Tavily Extract from SDCI pages.
+- `src/comment.py` — draft-my-comment: Claude writes a neighbor's
+  comment letter from the validated card for the person to send.
+- `docs/index.html` — static demo site (GitHub Pages) with cached cards,
+  Tavily sources, city rules, and a sample comment draft.
 - `cache/` — captured Socrata, Tavily, and Claude responses for the
   demo addresses.
 

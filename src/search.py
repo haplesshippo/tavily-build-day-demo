@@ -92,8 +92,13 @@ def trim(text: str | None, limit: int = CONTENT_CHARS) -> str | None:
 
 
 def short_address(address: str) -> str:
-    """'901 ELLIOTT AVE W' -> '901 Elliott'. Notices spell streets many ways."""
+    """'901 ELLIOTT AVE W' -> '901 Elliott', '1300 NE 45TH ST' ->
+    '1300 NE 45th'. Notices spell streets many ways."""
     words = address.split()
+    if len(words) >= 3 and words[1].upper() in ("N", "S", "E", "W",
+                                               "NE", "NW", "SE", "SW"):
+        street = re.sub(r"(?i)(\d)(st|nd|rd|th)$", lambda m: m.group(1) + m.group(2).lower(), words[2].title())
+        return f"{words[0]} {words[1].upper()} {street}"
     if len(words) >= 2:
         return f"{words[0]} {words[1].title()}"
     return address
@@ -216,7 +221,7 @@ def to_sources(raw: dict, kind: str, query: str,
             continue
         snippet = scrub(result.get("content") or "")[:600]
         content = None
-        if kind == "notice":
+        if kind in ("notice", "howto"):
             content = trim(result.get("raw_content") or result.get("content"))
         out.append({
             "kind": kind, "url": url,
@@ -226,6 +231,53 @@ def to_sources(raw: dict, kind: str, query: str,
             "query": query,
         })
     return out
+
+
+HOWTO_URLS = [
+    "https://www.seattle.gov/construction-and-inspections/permits/"
+    "comment-on-a-project",
+    "https://www.seattle.gov/construction-and-inspections/resources/"
+    "how-to-appeal-a-decision",
+]
+
+
+def extract_rules(client=None, live: bool = False) -> tuple[list[dict], int]:
+    """Tavily Extract the city's exact comment/appeal rules.
+
+    Search snippets paraphrase; Extract pulls the rule text itself, so
+    the empty-deadlines box can quote the city with a citation: the
+    standard 14-day comment period, where periods are published, the
+    5 p.m. appeal receipt rule and the filing fee. Cached read-first.
+    Returns (sources, calls_made). Never raises.
+    """
+    key = "q-extract-city-rules"
+    raw = None if live else cache.load("tavily", key)
+    calls = 0
+    if raw is None:
+        try:
+            client = client or _client()
+            raw = dict(client.extract(urls=HOWTO_URLS))
+            calls = 1
+        except Exception:
+            return [], 0
+        for result in raw.get("results") or []:
+            if result.get("raw_content"):
+                result["raw_content"] = trim(result["raw_content"], 8000)
+        cache.save("tavily", key, raw)
+    sources = []
+    for result in raw.get("results") or []:
+        url = result.get("url")
+        if not url:
+            continue
+        content = trim(result.get("raw_content"), 4000)
+        sources.append({
+            "kind": "howto", "url": url,
+            "title": "City rules, extracted by Tavily: " + url.rsplit("/", 1)[-1],
+            "snippet": (content or "")[:600], "content": content,
+            "published_date": None,
+            "query": "Tavily Extract: " + url,
+        })
+    return sources, calls
 
 
 def hunt(pr: dict, client=None, live: bool = False) -> dict:
@@ -267,7 +319,14 @@ def hunt(pr: dict, client=None, live: bool = False) -> dict:
                 continue
             seen.add(src["url"])
             sources.append(src)
-    if errors and len(errors) == len(queries):
+    rule_sources, rule_calls = extract_rules(client=client, live=live)
+    calls += rule_calls
+    for src in rule_sources:
+        # Extracted rule text replaces any search snippet for that page.
+        sources = [s for s in sources if s["url"] != src["url"]]
+        seen.add(src["url"])
+        sources.append(src)
+    if errors and len(errors) == len(queries) and not sources:
         # Nothing worked (no key, no network, no cache): raise so callers
         # do not cache an empty result as if Tavily found nothing.
         raise RuntimeError("every Tavily query failed: " + errors[0]["error"])

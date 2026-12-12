@@ -1,0 +1,70 @@
+{
+  "_model": "claude-opus-5-5",
+  "_validator": {
+    "dropped": []
+  },
+  "deadlines": [],
+  "headline": "1300 NE 45th St: 342-unit high-rise plan seeks change to affordable-housing fee",
+  "nearby": [
+    {
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3036780-LU",
+      "text": "4522 Roosevelt Way NE: two 22-story apartment towers (278 and 308 units) with retail; land use permit issued."
+    },
+    {
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3034779-LU",
+      "text": "4536 Brooklyn Ave NE: 10-story office building with retail and 85 parking spaces; land use permit issued."
+    },
+    {
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3038695-LU",
+      "text": "4236 Brooklyn Ave NE: proposed 15-story hotel with retail; land use review needs corrections."
+    }
+  ],
+  "next_actions": [
+    "Open the city record for 3044530-LU to see the documents, the assigned planner and any decision.",
+    "Submit a comment that names project 3044530-LU and the address, following SDCI's comment instructions.",
+    "Sign up for the Land Use Information Bulletin described on SDCI's comment page so you see the decision notice.",
+    "If a decision is published, follow SDCI's appeal instructions; Hearing Examiner appeals must be in writing and include a $120 fee."
+  ],
+  "sources": [
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3044530-LU",
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=6740357-CN",
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=6800650-CN",
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=6740358-DM",
+    "https://www.seattle.gov/dpd/luib/SDCI132_PublicNoticesSummary.pdf",
+    "https://www.seattle.gov/construction-and-inspections/permits/comment-on-a-project",
+    "https://www.seattle.gov/construction-and-inspections/resources/how-to-appeal-a-decision",
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3036780-LU",
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3034779-LU",
+    "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3038695-LU"
+  ],
+  "stage": "MHA land use review in process (applied 2026-09-16). The main building permit needs corrections and has been open since 2020. The shoring and excavation permit is issued and runs through 2028-09-07. Demolition is complete.",
+  "timeline": [
+    {
+      "date": "2020-06-23",
+      "event": "Applied for building permit for a mixed-use residential high-rise with 342 units; status now Corrections Required.",
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=6740357-CN"
+    },
+    {
+      "date": "2021-06-03",
+      "event": "Demolition permit for the existing commercial building issued; now completed.",
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=6740358-DM"
+    },
+    {
+      "date": "2022-03-07",
+      "event": "Shoring and excavation permit for the high-rise tower issued.",
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=6800650-CN"
+    },
+    {
+      "date": "2026-09-16",
+      "event": "Land use application filed to modify the MHA payment.",
+      "source": "https://services.seattle.gov/portal/customize/LinkToRecord.aspx?altId=3044530-LU"
+    },
+    {
+      "date": "2026-10-01",
+      "event": "City published a notice of application for project 3044530-LU.",
+      "source": "https://www.seattle.gov/dpd/luib/SDCI132_PublicNoticesSummary.pdf"
+    }
+  ],
+  "what_is_being_built": "A mixed-use residential high-rise with 342 homes (est. $59.4M), replacing a demolished commercial building. A new land use application asks to modify the project's Mandatory Housing Affordability (MHA) payment. Its separate $50M estimate differs from the building permit's figure. The records do not explain the gap or what the change means.",
+  "what_it_means_for_neighbors": "The shoring and excavation permit is already issued, but the tower's building permit is still in corrections. The new request concerns how the developer meets its affordable-housing obligation, not the building's size. The listed notice did not show a comment-period end date for this project. The city may still consider comments received before it issues its decision."
+}
