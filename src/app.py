@@ -144,17 +144,28 @@ def main() -> None:
                "every claim. City data for the record, Tavily for the "
                "notices and deadlines, Claude for the translation.")
 
-    if "address" not in st.session_state:
-        st.session_state.address = DEMO_ADDRESSES[0]
+    if "address_input" not in st.session_state:
+        st.session_state.address_input = DEMO_ADDRESSES[0]
+    st.caption("Try a sample, or type any Seattle address. "
+               "Samples load instantly; a fresh address takes about "
+               "40 seconds.")
     cols = st.columns(len(DEMO_ADDRESSES))
     for col, demo in zip(cols, DEMO_ADDRESSES):
         if col.button(demo, use_container_width=True):
-            st.session_state.address = demo
-    address = st.text_input("Seattle address",
-                            value=st.session_state.address)
-    live = st.toggle("Live lookup (off = cached demo data)", value=False)
-    st.caption(f"Fresh lookups left on this server: {budget.remaining()} "
-               "(saved addresses are always free)")
+            # Keyed widget: setting session state is what actually
+            # updates the text box on rerun.
+            st.session_state.address_input = demo
+    address = st.text_input(
+        "Seattle address", key="address_input",
+        placeholder="e.g. 1300 NE 45th St",
+        help="Street address only, no unit number. Press Enter to search.")
+    live = st.toggle(
+        "Refresh with live data", value=False,
+        help="Off uses saved results when we have them. On re-runs "
+             "Tavily and Claude for this address.")
+    if budget.remaining() <= 5:
+        st.caption(f"Fresh lookups left today: {budget.remaining()}. "
+                   "Saved addresses always work.")
 
     if not address.strip():
         return
@@ -165,7 +176,7 @@ def main() -> None:
     if st.session_state.get("card_memo_key") == memo_key:
         pr, card, sr = st.session_state.card_memo
     else:
-        with st.spinner("Reading the city record..."):
+        with st.spinner("Reading the city record, hunting notices with Tavily, writing the card with Claude..."):
             try:
                 pr, card, sr = get_card(address.strip(), live)
             except Exception as exc:
@@ -174,6 +185,9 @@ def main() -> None:
         st.session_state.card_memo_key = memo_key
         st.session_state.card_memo = (pr, card, sr)
 
+    st.divider()
+    st.caption(f"Result for {address.strip()}"
+               + (" · live refresh" if live else " · saved result"))
     st.header(card["headline"])
     st.write(card["what_is_being_built"])
     st.markdown(f"**Stage:** {card['stage']}")
@@ -210,6 +224,11 @@ def main() -> None:
                 seen_rules.add(line)
                 st.markdown(f"- {line} ([city page]({url}))")
 
+    if card.get("next_actions"):
+        st.subheader("Next actions")
+        for action in card["next_actions"]:
+            st.markdown(f"- {action}")
+
     if card["timeline"]:
         st.subheader("Timeline")
         for item in card["timeline"]:
@@ -220,20 +239,17 @@ def main() -> None:
     if card.get("what_it_means_for_neighbors"):
         st.subheader("What it means for neighbors")
         st.write(card["what_it_means_for_neighbors"])
-    if card.get("next_actions"):
-        st.subheader("Next actions")
-        for action in card["next_actions"]:
-            st.markdown(f"- {action}")
     if card.get("nearby"):
-        st.subheader("What's forming nearby")
+        st.subheader("What's forming nearby (city permit data)")
         for item in card["nearby"]:
             st.markdown(f"- {item['text']} ([source]({item['source']}))")
 
     st.subheader("Draft my comment")
     st.caption("Claude drafts from the card above. You review, edit, "
                "and send it yourself.")
-    stance = st.selectbox("Your stance",
-                          ["concerned", "supportive", "asking questions"])
+    stance = st.segmented_control(
+        "Your stance", ["concerned", "supportive", "asking questions"],
+        default="concerned")
     concerns = st.text_input("Your concerns",
                              value="traffic, parking, construction impacts")
     sample = cache.load("comment", address.strip())
@@ -257,12 +273,20 @@ def main() -> None:
 
     if sr and sr.get("sources"):
         st.subheader("What Tavily found")
-        seen = set()
-        for source in sr["sources"]:
-            if source.get("query") and source["query"] not in seen:
-                seen.add(source["query"])
-                st.markdown(f"- `{source['query']}`")
-            st.markdown(f"  - [{source['title']}]({source['url']})")
+        labels = {"notice": "Project notices",
+                  "howto": "City rules and guidance",
+                  "nearby": "Nearby coverage"}
+        for kind, label in labels.items():
+            group = [x for x in sr["sources"] if x.get("kind") == kind]
+            if not group:
+                continue
+            st.markdown(f"**{label}** ({len(group)})")
+            for source in group:
+                st.markdown(f"- [{source['title']}]({source['url']})")
+        with st.expander("Searches Tavily ran"):
+            for query in dict.fromkeys(
+                    x["query"] for x in sr["sources"] if x.get("query")):
+                st.markdown(f"- `{query}`")
 
     if pr["permits"]:
         st.subheader("Permits on file")
@@ -281,7 +305,9 @@ def main() -> None:
                             f"{permit['permitnum']}, {permit['status']}: "
                             f"{permit['description'][:140]}")
     if card.get("sources"):
-        st.caption("Sources: " + " · ".join(card["sources"]))
+        with st.expander(f"All sources cited ({len(card['sources'])})"):
+            for url in card["sources"]:
+                st.markdown(f"- [{url}]({url})")
 
 
 if __name__ == "__main__":
